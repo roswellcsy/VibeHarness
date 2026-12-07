@@ -1,0 +1,45 @@
+{
+  "id": "mixed-model-sdd",
+  "name": "mixed-model-sdd",
+  "description": "可配置混合模型 SDD 工作流（VibeHarness 公开版）。厂家池、模型与角色 fallback 由使用者设定并传入；本 skill 规定任务分级（T0–T3）、跨厂家执笔与评审、派发纪律、工作树隔离、证据与收卡，并衔接同仓库 dbdesign / apidesign。不附带私有运行时。",
+  "version": "0.2.0",
+  "author": "陈思远",
+  "tags": [
+    "SDD",
+    "multi-model",
+    "review",
+    "dispatch",
+    "TDD",
+    "worktree",
+    "混合模型",
+    "规范驱动"
+  ],
+  "dependencies": [
+    "dbdesign",
+    "apidesign"
+  ],
+  "entry": "SKILL.md",
+  "scripts": {},
+  "references": [
+    "SKILL.md",
+    "references/channels.md",
+    "references/decisions.md",
+    "references/verification-details.md",
+    "references/spec-driven-subbatch.md",
+    "references/routing-config.md",
+    "fixtures/routing.example.yaml"
+  ],
+  "changelog": {
+    "0.1.0": [
+      "VibeHarness 公开版：自 2026-11-15 私有编排快照脱敏迁入",
+      "去掉私有路由脚本、个人机包装器、委派终端与内部案例出处",
+      "厂家池/限额改为使用者自建路由记录；保留跨厂家纪律与 T0–T3 分级",
+      "channels 改为公开 CLI 通用派发注意；作者陈思远"
+    ],
+    "0.2.0": [
+      "增加使用者可设定并传入的路由配置约定（references/routing-config.md + fixtures/routing.example.yaml）",
+      "厂家池数量改为由配置决定，不再把五池写成硬性要求",
+      "未找到配置时必须停下来询问，禁止把示例当成当前路由"
+    ]
+  }
+}

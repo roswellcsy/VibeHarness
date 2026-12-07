@@ -1,0 +1,63 @@
+# mixed-model-sdd 路由配置示例（VibeHarness 公开版）
+#
+# 用法：
+# 1. 复制到你的项目，例如 `.agent/mixed-model-sdd/routing.yaml`，按实际池改；
+# 2. 或者在调用本 skill 时显式传入该文件路径（或等价的内联配置）。
+# 不要把本示例文件直接当成当前可用路由。
+#
+# 池的数量由你定，不要求必须是五池；至少要能组成「执笔 + 异构评审」。
+# 下面的模型名是示例标签，以你实际使用的为准。
+
+version: 1
+
+pools:
+  - id: claude
+    vendor: anthropic
+    channel: claude-code
+    default_model: claude-opus
+    status: available
+  - id: codex
+    vendor: openai
+    channel: codex
+    default_model: gpt-codex
+    status: available
+  - id: glm
+    vendor: zhipu
+    channel: zcode
+    default_model: glm-5
+    status: available
+  - id: kimi
+    vendor: moonshot
+    channel: kimi-code
+    default_model: k3-256k
+    status: available
+  - id: deepseek
+    vendor: deepseek
+    channel: opencode
+    default_model: deepseek-chat
+    status: available
+
+roles:
+  writer:
+    primary: claude
+    fallback: [codex, glm]
+  l1_review:
+    primary: codex
+    fallback: [kimi]
+  blind_review:
+    primary: glm
+    fallback: [kimi, deepseek]
+  test_design:
+    primary: claude
+    fallback: [codex]
+  judgment:
+    primary: claude
+    fallback: [codex]
+  spec_blind:
+    primary: glm
+    fallback: [kimi]
+
+# 可选。没有这些键时，本 skill 的对应纪律不自动启用。
+throttle:
+  weekly_tight_pool: claude
+  peak_reroute: true
