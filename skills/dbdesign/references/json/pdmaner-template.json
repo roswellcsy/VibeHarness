@@ -1,0 +1,758 @@
+{
+  "_comment": "PDManer 标准模板 - 基于 Demo.pdma.json 范式",
+  "name": "项目名称",
+  "describe": "项目描述",
+  "avatar": "",
+  "version": "4.9.4",
+  "createdTime": "2026-01-01 00:00:00",
+  "updatedTime": "2026-01-01 00:00:00",
+  "dbConns": [],
+  "profile": {
+    "default": {
+      "db": "BFC87171-C74F-494A-B7C2-76B9C55FACC9",
+      "dbConn": "",
+      "entityInitFields": [
+        {
+          "defKey": "CreatedBy",
+          "defName": "创建人",
+          "comment": "",
+          "domain": "domains_Code",
+          "type": "",
+          "len": "",
+          "scale": "",
+          "primaryKey": false,
+          "notNull": false,
+          "autoIncrement": false,
+          "defaultValue": "",
+          "hideInGraph": true,
+          "refDict": "",
+          "uiHint": "",
+          "id": "entityInitField_CreatedBy",
+          "baseType": "dataType_chsString"
+        },
+        {
+          "defKey": "CreatedDate",
+          "defName": "创建时间",
+          "comment": "",
+          "domain": "domains_DateTime",
+          "type": "",
+          "len": "",
+          "scale": "",
+          "primaryKey": false,
+          "notNull": true,
+          "autoIncrement": false,
+          "defaultValue": "getdate()",
+          "hideInGraph": true,
+          "refDict": "",
+          "uiHint": "",
+          "id": "entityInitField_CreatedDate",
+          "baseType": "dataType_date"
+        },
+        {
+          "defKey": "UpdatedBy",
+          "defName": "更新人",
+          "comment": "",
+          "domain": "domains_Code",
+          "type": "",
+          "len": "",
+          "scale": "",
+          "primaryKey": false,
+          "notNull": false,
+          "autoIncrement": false,
+          "defaultValue": "",
+          "hideInGraph": true,
+          "refDict": "",
+          "uiHint": "",
+          "id": "entityInitField_UpdatedBy",
+          "baseType": "dataType_chsString"
+        },
+        {
+          "defKey": "UpdatedDate",
+          "defName": "更新时间",
+          "comment": "",
+          "domain": "domains_DateTime",
+          "type": "",
+          "len": "",
+          "scale": "",
+          "primaryKey": false,
+          "notNull": true,
+          "autoIncrement": false,
+          "defaultValue": "getdate()",
+          "hideInGraph": true,
+          "refDict": "",
+          "uiHint": "",
+          "id": "entityInitField_UpdatedDate",
+          "baseType": "dataType_date"
+        }
+      ],
+      "entityInitProperties": {
+        "partitioned by": "(date string)",
+        "row format delimited": "",
+        "fields terminated by '": "",
+        "collection items terminated by '": "",
+        "map keys terminated by '": "",
+        "store as textfile;": ""
+      }
+    },
+    "javaHome": "",
+    "sql": {
+      "delimiter": ""
+    },
+    "dataTypeSupports": [
+      {
+        "defKey": "MYSQL",
+        "id": "29D1CE08-4C35-4D2D-AAA9-23D93305B52E"
+      },
+      {
+        "defKey": "SQLServer",
+        "id": "BFC87171-C74F-494A-B7C2-76B9C55FACC9"
+      },
+      {
+        "defKey": "C#",
+        "id": "F3AC2415-E86B-40C6-9FEB-F4B7937D2C30"
+      },
+      {
+        "defKey": "SQLite",
+        "id": "B363BE0B-F852-49B8-9B2E-F6D2174DEAC1"
+      }
+    ],
+    "relationFieldSize": 20,
+    "uiHint": [
+      {
+        "defKey": "TextBox",
+        "defName": "普通输入框",
+        "id": "Input_TextBox"
+      },
+      {
+        "defKey": "Select",
+        "defName": "下拉输入框",
+        "id": "Input_Select"
+      },
+      {
+        "defKey": "CheckBox",
+        "defName": "复选框",
+        "id": "Input_CheckBox"
+      },
+      {
+        "defKey": "RadioBox",
+        "defName": "单选框",
+        "id": "Input_RadioBox"
+      },
+      {
+        "defKey": "Double",
+        "defName": "小数输入",
+        "id": "Input_Double"
+      },
+      {
+        "defKey": "Integer",
+        "defName": "整数输入",
+        "id": "Input_Integer"
+      },
+      {
+        "defKey": "Money",
+        "defName": "金额输入",
+        "id": "Input_Money"
+      },
+      {
+        "defKey": "Date",
+        "defName": "日期输入",
+        "id": "Input_Date"
+      },
+      {
+        "defKey": "DataYearMonth",
+        "defName": "年月输入",
+        "id": "Input_DataYearMonth"
+      },
+      {
+        "defKey": "TextArea",
+        "defName": "长文本输入",
+        "id": "Input_TextArea"
+      },
+      {
+        "defKey": "RichText",
+        "defName": "富文本输入",
+        "id": "Input_RichText"
+      },
+      {
+        "defKey": "Hidden",
+        "defName": "隐藏",
+        "id": "Input_Hidden"
+      },
+      {
+        "defKey": "JsonSetting",
+        "defName": "多字段录入（JSON）",
+        "id": "Input_JsonSetting"
+      }
+    ],
+    "headers": [
+      {
+        "refKey": "defKey",
+        "hideInGraph": false,
+        "value": "字段代码",
+        "freeze": true
+      },
+      {
+        "refKey": "defName",
+        "hideInGraph": false,
+        "value": "显示名称",
+        "freeze": true
+      },
+      {
+        "refKey": "comment",
+        "hideInGraph": true,
+        "value": "说明",
+        "freeze": false
+      },
+      {
+        "refKey": "domain",
+        "hideInGraph": false,
+        "value": "数据域",
+        "freeze": false
+      },
+      {
+        "refKey": "notNull",
+        "hideInGraph": true,
+        "value": "不为空",
+        "freeze": false
+      },
+      {
+        "refKey": "defaultValue",
+        "hideInGraph": true,
+        "value": "默认值",
+        "freeze": false
+      },
+      {
+        "refKey": "refDict",
+        "hideInGraph": true,
+        "value": "数据字典",
+        "freeze": false
+      },
+      {
+        "refKey": "primaryKey",
+        "hideInGraph": true,
+        "value": "主键",
+        "freeze": false
+      },
+      {
+        "refKey": "autoIncrement",
+        "hideInGraph": true,
+        "value": "自增",
+        "freeze": false
+      },
+      {
+        "refKey": "type",
+        "hideInGraph": true,
+        "value": "数据类型",
+        "freeze": false
+      },
+      {
+        "refKey": "len",
+        "hideInGraph": true,
+        "value": "长度",
+        "freeze": false
+      },
+      {
+        "refKey": "scale",
+        "hideInGraph": true,
+        "value": "小数位数",
+        "freeze": false
+      },
+      {
+        "refKey": "isStandard",
+        "hideInGraph": true,
+        "value": "标准字段",
+        "enable": false,
+        "freeze": false
+      },
+      {
+        "refKey": "uiHint",
+        "hideInGraph": true,
+        "value": "UI建议",
+        "enable": true,
+        "freeze": false
+      },
+      {
+        "refKey": "extProps",
+        "hideInGraph": true,
+        "value": "拓展属性",
+        "enable": false,
+        "freeze": false
+      },
+      {
+        "refKey": "attr1",
+        "value": "属性1",
+        "hideInGraph": true,
+        "enable": false,
+        "freeze": false
+      },
+      {
+        "refKey": "attr2",
+        "value": "属性2",
+        "hideInGraph": true,
+        "enable": false,
+        "freeze": false
+      },
+      {
+        "refKey": "attr3",
+        "value": "属性3",
+        "hideInGraph": true,
+        "enable": false,
+        "freeze": false
+      },
+      {
+        "refKey": "attr4",
+        "value": "属性4",
+        "hideInGraph": true,
+        "enable": false,
+        "freeze": false
+      },
+      {
+        "refKey": "attr5",
+        "value": "属性5",
+        "hideInGraph": true,
+        "enable": false,
+        "freeze": false
+      },
+      {
+        "refKey": "attr6",
+        "value": "属性6",
+        "hideInGraph": true,
+        "enable": false,
+        "freeze": false
+      },
+      {
+        "refKey": "attr7",
+        "value": "属性7",
+        "hideInGraph": true,
+        "enable": false,
+        "freeze": false
+      },
+      {
+        "refKey": "attr8",
+        "value": "属性8",
+        "hideInGraph": true,
+        "enable": false,
+        "freeze": false
+      },
+      {
+        "refKey": "attr9",
+        "value": "属性9",
+        "hideInGraph": true,
+        "enable": false,
+        "freeze": false
+      }
+    ],
+    "modelType": "modalGroup",
+    "DDLToggleCase": "L"
+  },
+  "entities": [],
+  "views": [],
+  "dicts": [
+    {
+      "_comment": "标准状态字典 - 每个项目必须引入",
+      "defKey": "Status",
+      "defName": "标准状态",
+      "sort": "",
+      "intro": "0:禁用 1:可用 9:删除",
+      "id": "Dict_Status",
+      "items": [
+        {
+          "defKey": "0",
+          "defName": "禁用",
+          "sort": "1",
+          "parentKey": "",
+          "intro": "",
+          "enabled": true,
+          "attr1": "",
+          "attr2": "",
+          "attr3": "",
+          "id": "Dict_Status_0"
+        },
+        {
+          "defKey": "1",
+          "defName": "可用",
+          "sort": "2",
+          "parentKey": "",
+          "intro": "",
+          "enabled": true,
+          "attr1": "",
+          "attr2": "",
+          "attr3": "",
+          "id": "Dict_Status_1"
+        },
+        {
+          "defKey": "9",
+          "defName": "删除",
+          "sort": "3",
+          "parentKey": "",
+          "intro": "",
+          "enabled": true,
+          "attr1": "",
+          "attr2": "",
+          "attr3": "",
+          "id": "Dict_Status_9"
+        }
+      ]
+    },
+    {
+      "_comment": "是否字典 - 每个项目必须引入",
+      "defKey": "YesNo",
+      "defName": "是否",
+      "sort": "",
+      "intro": "",
+      "id": "Dict_YesNo",
+      "items": [
+        {
+          "defKey": "0",
+          "defName": "否",
+          "sort": "1",
+          "parentKey": "",
+          "intro": "",
+          "enabled": true,
+          "attr1": "",
+          "attr2": "",
+          "attr3": "",
+          "id": "Dict_YesNo_0"
+        },
+        {
+          "defKey": "1",
+          "defName": "是",
+          "sort": "2",
+          "parentKey": "",
+          "intro": "",
+          "enabled": true,
+          "attr1": "",
+          "attr2": "",
+          "attr3": "",
+          "id": "Dict_YesNo_1"
+        }
+      ]
+    }
+  ],
+  "dataTypeMapping": {
+    "referURL": "",
+    "mappings": [
+      {
+        "defKey": "string",
+        "id": "dataType_string",
+        "defName": "英文",
+        "29D1CE08-4C35-4D2D-AAA9-23D93305B52E": "VARCHAR",
+        "BFC87171-C74F-494A-B7C2-76B9C55FACC9": "VARCHAR",
+        "B363BE0B-F852-49B8-9B2E-F6D2174DEAC1": "TEXT",
+        "F3AC2415-E86B-40C6-9FEB-F4B7937D2C30": "string"
+      },
+      {
+        "defKey": "chsString",
+        "id": "dataType_chsString",
+        "defName": "中文",
+        "29D1CE08-4C35-4D2D-AAA9-23D93305B52E": "VARCHAR",
+        "BFC87171-C74F-494A-B7C2-76B9C55FACC9": "NVARCHAR",
+        "B363BE0B-F852-49B8-9B2E-F6D2174DEAC1": "TEXT",
+        "F3AC2415-E86B-40C6-9FEB-F4B7937D2C30": "string"
+      },
+      {
+        "defKey": "double",
+        "id": "dataType_double",
+        "defName": "小数",
+        "29D1CE08-4C35-4D2D-AAA9-23D93305B52E": "DECIMAL",
+        "BFC87171-C74F-494A-B7C2-76B9C55FACC9": "DECIMAL",
+        "B363BE0B-F852-49B8-9B2E-F6D2174DEAC1": "REAL",
+        "F3AC2415-E86B-40C6-9FEB-F4B7937D2C30": "decimal"
+      },
+      {
+        "defKey": "int",
+        "id": "dataType_int",
+        "defName": "整数",
+        "29D1CE08-4C35-4D2D-AAA9-23D93305B52E": "INT",
+        "BFC87171-C74F-494A-B7C2-76B9C55FACC9": "INT",
+        "B363BE0B-F852-49B8-9B2E-F6D2174DEAC1": "INTEGER",
+        "F3AC2415-E86B-40C6-9FEB-F4B7937D2C30": "int"
+      },
+      {
+        "defKey": "smallInt",
+        "id": "dataType_smallInt",
+        "defName": "小整数",
+        "29D1CE08-4C35-4D2D-AAA9-23D93305B52E": "INT",
+        "BFC87171-C74F-494A-B7C2-76B9C55FACC9": "SMALLINT",
+        "B363BE0B-F852-49B8-9B2E-F6D2174DEAC1": "INTEGER",
+        "F3AC2415-E86B-40C6-9FEB-F4B7937D2C30": "int"
+      },
+      {
+        "defKey": "long",
+        "id": "dataType_long",
+        "defName": "大整数",
+        "29D1CE08-4C35-4D2D-AAA9-23D93305B52E": "INT",
+        "BFC87171-C74F-494A-B7C2-76B9C55FACC9": "bigint",
+        "B363BE0B-F852-49B8-9B2E-F6D2174DEAC1": "INTEGER",
+        "F3AC2415-E86B-40C6-9FEB-F4B7937D2C30": "long"
+      },
+      {
+        "defKey": "date",
+        "id": "dataType_date",
+        "defName": "日期",
+        "29D1CE08-4C35-4D2D-AAA9-23D93305B52E": "DATETIME",
+        "BFC87171-C74F-494A-B7C2-76B9C55FACC9": "DATETIME",
+        "B363BE0B-F852-49B8-9B2E-F6D2174DEAC1": "NUMERIC",
+        "F3AC2415-E86B-40C6-9FEB-F4B7937D2C30": "DateTime"
+      },
+      {
+        "defKey": "bit",
+        "defName": "布尔型",
+        "id": "dataType_bit",
+        "F3AC2415-E86B-40C6-9FEB-F4B7937D2C30": "bool",
+        "BFC87171-C74F-494A-B7C2-76B9C55FACC9": "bit"
+      },
+      {
+        "defKey": "largeText",
+        "id": "dataType_largeText",
+        "defName": "大文本",
+        "29D1CE08-4C35-4D2D-AAA9-23D93305B52E": "TEXT",
+        "BFC87171-C74F-494A-B7C2-76B9C55FACC9": "NVARCHAR(Max)",
+        "B363BE0B-F852-49B8-9B2E-F6D2174DEAC1": "TEXT",
+        "F3AC2415-E86B-40C6-9FEB-F4B7937D2C30": "string"
+      },
+      {
+        "defKey": "Json",
+        "id": "dataType_Json",
+        "defName": "Json数据",
+        "29D1CE08-4C35-4D2D-AAA9-23D93305B52E": "TEXT",
+        "BFC87171-C74F-494A-B7C2-76B9C55FACC9": "VARCHAR(MAX)",
+        "B363BE0B-F852-49B8-9B2E-F6D2174DEAC1": "TEXT",
+        "F3AC2415-E86B-40C6-9FEB-F4B7937D2C30": "string"
+      }
+    ]
+  },
+  "domains": [
+    {
+      "defKey": "Id",
+      "defName": "自增ID",
+      "applyFor": "dataType_long",
+      "len": "",
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_Id"
+    },
+    {
+      "defKey": "ApplyNo",
+      "defName": "Code|单号|配置",
+      "applyFor": "dataType_string",
+      "len": 100,
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_ApplyNo"
+    },
+    {
+      "defKey": "Code",
+      "defName": "短Code",
+      "applyFor": "dataType_string",
+      "len": 50,
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_Code"
+    },
+    {
+      "defKey": "LongCode",
+      "defName": "长Code",
+      "applyFor": "dataType_string",
+      "len": 200,
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_LongCode"
+    },
+    {
+      "defKey": "LinkUrl",
+      "defName": "Url",
+      "applyFor": "dataType_string",
+      "len": 500,
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_LinkUrl"
+    },
+    {
+      "defKey": "JsonData",
+      "defName": "Json参数",
+      "applyFor": "dataType_Json",
+      "len": "",
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_JsonData"
+    },
+    {
+      "defKey": "Title",
+      "defName": "标题/名称",
+      "applyFor": "dataType_chsString",
+      "len": 200,
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_Title"
+    },
+    {
+      "defKey": "ShortTitle",
+      "defName": "简称",
+      "applyFor": "dataType_chsString",
+      "len": 50,
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_ShortTitle"
+    },
+    {
+      "defKey": "LongTitle",
+      "defName": "长标题/名称",
+      "applyFor": "dataType_chsString",
+      "len": 500,
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_LongTitle"
+    },
+    {
+      "defKey": "DescText",
+      "defName": "描述/富文本/内容",
+      "applyFor": "dataType_largeText",
+      "len": "",
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_DescText"
+    },
+    {
+      "defKey": "Status",
+      "defName": "状态",
+      "applyFor": "dataType_smallInt",
+      "len": "",
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_Status"
+    },
+    {
+      "defKey": "BitStatus",
+      "defName": "Bit状态",
+      "applyFor": "dataType_int",
+      "len": "",
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_BitStatus"
+    },
+    {
+      "defKey": "Boolean",
+      "defName": "是否",
+      "applyFor": "dataType_bit",
+      "len": "",
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_Boolean"
+    },
+    {
+      "defKey": "Int",
+      "defName": "整数",
+      "applyFor": "dataType_int",
+      "len": "",
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_Int"
+    },
+    {
+      "defKey": "Count",
+      "defName": "计数",
+      "applyFor": "dataType_long",
+      "len": "",
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_Count"
+    },
+    {
+      "defKey": "Amount",
+      "defName": "数值",
+      "applyFor": "dataType_double",
+      "len": 10,
+      "scale": 2,
+      "uiHint": "",
+      "id": "domains_Amount"
+    },
+    {
+      "defKey": "Percent",
+      "defName": "百分比",
+      "applyFor": "dataType_double",
+      "len": 5,
+      "scale": 2,
+      "uiHint": "",
+      "id": "domains_Percent"
+    },
+    {
+      "defKey": "Double",
+      "defName": "排序",
+      "applyFor": "dataType_double",
+      "len": 8,
+      "scale": 4,
+      "uiHint": "",
+      "id": "domains_Double"
+    },
+    {
+      "defKey": "Money",
+      "defName": "金额",
+      "applyFor": "dataType_double",
+      "len": 10,
+      "scale": 2,
+      "uiHint": "",
+      "id": "domains_Money"
+    },
+    {
+      "defKey": "LongMoney",
+      "defName": "大金额",
+      "applyFor": "dataType_double",
+      "len": 18,
+      "scale": 2,
+      "uiHint": "",
+      "id": "domains_LongMoney"
+    },
+    {
+      "defKey": "DateTime",
+      "defName": "日期时间",
+      "applyFor": "dataType_date",
+      "len": "",
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_DateTime"
+    }
+  ],
+  "diagrams": [],
+  "standardFields": [
+    {
+      "_comment": "标准字段模板示例",
+      "id": "CommonColumn_Demo",
+      "defKey": "Demo",
+      "defName": "示例公共字段",
+      "fields": [
+        {
+          "defKey": "Id",
+          "defName": "ID",
+          "comment": "主键",
+          "domain": "domains_Id",
+          "type": "bigint",
+          "len": "",
+          "scale": "",
+          "primaryKey": true,
+          "notNull": true,
+          "autoIncrement": true,
+          "defaultValue": "",
+          "hideInGraph": false,
+          "refDict": null,
+          "attr1": "",
+          "attr2": "",
+          "attr3": "",
+          "attr4": "",
+          "attr5": "",
+          "attr6": "",
+          "attr7": "",
+          "attr8": "",
+          "attr9": "",
+          "id": "CommonColumn_Demo_Id",
+          "extProps": {},
+          "baseType": "dataType_long",
+          "uiHint": null
+        }
+      ]
+    }
+  ],
+  "dbConn": [],
+  "logicEntities": [],
+  "namingRules": []
+}

@@ -1,0 +1,286 @@
+{
+  "dataTypeMapping": {
+    "referURL": "",
+    "mappings": [
+      {
+        "defKey": "string",
+        "id": "dataType_string",
+        "defName": "英文",
+        "29D1CE08-4C35-4D2D-AAA9-23D93305B52E": "VARCHAR",
+        "BFC87171-C74F-494A-B7C2-76B9C55FACC9": "VARCHAR",
+        "B363BE0B-F852-49B8-9B2E-F6D2174DEAC1": "TEXT",
+        "F3AC2415-E86B-40C6-9FEB-F4B7937D2C30": "string"
+      },
+      {
+        "defKey": "chsString",
+        "id": "dataType_chsString",
+        "defName": "中文",
+        "29D1CE08-4C35-4D2D-AAA9-23D93305B52E": "VARCHAR",
+        "BFC87171-C74F-494A-B7C2-76B9C55FACC9": "NVARCHAR",
+        "B363BE0B-F852-49B8-9B2E-F6D2174DEAC1": "TEXT",
+        "F3AC2415-E86B-40C6-9FEB-F4B7937D2C30": "string"
+      },
+      {
+        "defKey": "double",
+        "id": "dataType_double",
+        "defName": "小数",
+        "29D1CE08-4C35-4D2D-AAA9-23D93305B52E": "DECIMAL",
+        "BFC87171-C74F-494A-B7C2-76B9C55FACC9": "DECIMAL",
+        "B363BE0B-F852-49B8-9B2E-F6D2174DEAC1": "REAL",
+        "F3AC2415-E86B-40C6-9FEB-F4B7937D2C30": "decimal"
+      },
+      {
+        "defKey": "int",
+        "id": "dataType_int",
+        "defName": "整数",
+        "29D1CE08-4C35-4D2D-AAA9-23D93305B52E": "INT",
+        "BFC87171-C74F-494A-B7C2-76B9C55FACC9": "INT",
+        "B363BE0B-F852-49B8-9B2E-F6D2174DEAC1": "INTEGER",
+        "F3AC2415-E86B-40C6-9FEB-F4B7937D2C30": "int"
+      },
+      {
+        "defKey": "smallInt",
+        "id": "dataType_smallInt",
+        "defName": "小整数",
+        "29D1CE08-4C35-4D2D-AAA9-23D93305B52E": "INT",
+        "BFC87171-C74F-494A-B7C2-76B9C55FACC9": "SMALLINT",
+        "B363BE0B-F852-49B8-9B2E-F6D2174DEAC1": "INTEGER",
+        "F3AC2415-E86B-40C6-9FEB-F4B7937D2C30": "int"
+      },
+      {
+        "defKey": "long",
+        "id": "dataType_long",
+        "defName": "大整数",
+        "29D1CE08-4C35-4D2D-AAA9-23D93305B52E": "INT",
+        "BFC87171-C74F-494A-B7C2-76B9C55FACC9": "bigint",
+        "B363BE0B-F852-49B8-9B2E-F6D2174DEAC1": "INTEGER",
+        "F3AC2415-E86B-40C6-9FEB-F4B7937D2C30": "long"
+      },
+      {
+        "defKey": "date",
+        "id": "dataType_date",
+        "defName": "日期",
+        "29D1CE08-4C35-4D2D-AAA9-23D93305B52E": "DATETIME",
+        "BFC87171-C74F-494A-B7C2-76B9C55FACC9": "DATETIME",
+        "B363BE0B-F852-49B8-9B2E-F6D2174DEAC1": "NUMERIC",
+        "F3AC2415-E86B-40C6-9FEB-F4B7937D2C30": "DateTime"
+      },
+      {
+        "defKey": "bit",
+        "defName": "布尔型",
+        "id": "dataType_bit",
+        "F3AC2415-E86B-40C6-9FEB-F4B7937D2C30": "bool",
+        "BFC87171-C74F-494A-B7C2-76B9C55FACC9": "bit"
+      },
+      {
+        "defKey": "largeText",
+        "id": "dataType_largeText",
+        "defName": "大文本",
+        "29D1CE08-4C35-4D2D-AAA9-23D93305B52E": "TEXT",
+        "BFC87171-C74F-494A-B7C2-76B9C55FACC9": "NVARCHAR(Max)",
+        "B363BE0B-F852-49B8-9B2E-F6D2174DEAC1": "TEXT",
+        "F3AC2415-E86B-40C6-9FEB-F4B7937D2C30": "string"
+      },
+      {
+        "defKey": "Json",
+        "id": "dataType_Json",
+        "defName": "Json数据",
+        "29D1CE08-4C35-4D2D-AAA9-23D93305B52E": "TEXT",
+        "BFC87171-C74F-494A-B7C2-76B9C55FACC9": "VARCHAR(MAX)",
+        "B363BE0B-F852-49B8-9B2E-F6D2174DEAC1": "TEXT",
+        "F3AC2415-E86B-40C6-9FEB-F4B7937D2C30": "string"
+      }
+    ]
+  },
+  "domains": [
+    {
+      "defKey": "Id",
+      "defName": "自增ID",
+      "applyFor": "dataType_long",
+      "len": "",
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_Id"
+    },
+    {
+      "defKey": "ApplyNo",
+      "defName": "Code|单号|配置",
+      "applyFor": "dataType_string",
+      "len": 100,
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_ApplyNo"
+    },
+    {
+      "defKey": "Code",
+      "defName": "短Code",
+      "applyFor": "dataType_string",
+      "len": 50,
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_Code"
+    },
+    {
+      "defKey": "LongCode",
+      "defName": "长Code",
+      "applyFor": "dataType_string",
+      "len": 200,
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_LongCode"
+    },
+    {
+      "defKey": "LinkUrl",
+      "defName": "Url",
+      "applyFor": "dataType_string",
+      "len": 500,
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_LinkUrl"
+    },
+    {
+      "defKey": "JsonData",
+      "defName": "Json参数",
+      "applyFor": "dataType_Json",
+      "len": "",
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_JsonData"
+    },
+    {
+      "defKey": "Title",
+      "defName": "标题/名称",
+      "applyFor": "dataType_chsString",
+      "len": 200,
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_Title"
+    },
+    {
+      "defKey": "ShortTitle",
+      "defName": "简称",
+      "applyFor": "dataType_chsString",
+      "len": 50,
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_ShortTitle"
+    },
+    {
+      "defKey": "LongTitle",
+      "defName": "长标题/名称",
+      "applyFor": "dataType_chsString",
+      "len": 500,
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_LongTitle"
+    },
+    {
+      "defKey": "DescText",
+      "defName": "描述/富文本/内容",
+      "applyFor": "dataType_largeText",
+      "len": "",
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_DescText"
+    },
+    {
+      "defKey": "Status",
+      "defName": "状态",
+      "applyFor": "dataType_smallInt",
+      "len": "",
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_Status"
+    },
+    {
+      "defKey": "BitStatus",
+      "defName": "Bit状态",
+      "applyFor": "dataType_int",
+      "len": "",
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_BitStatus"
+    },
+    {
+      "defKey": "Boolean",
+      "defName": "是否",
+      "applyFor": "dataType_bit",
+      "len": "",
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_Boolean"
+    },
+    {
+      "defKey": "Int",
+      "defName": "整数",
+      "applyFor": "dataType_int",
+      "len": "",
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_Int"
+    },
+    {
+      "defKey": "Count",
+      "defName": "计数",
+      "applyFor": "dataType_long",
+      "len": "",
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_Count"
+    },
+    {
+      "defKey": "Amount",
+      "defName": "数值",
+      "applyFor": "dataType_double",
+      "len": 10,
+      "scale": 2,
+      "uiHint": "",
+      "id": "domains_Amount"
+    },
+    {
+      "defKey": "Percent",
+      "defName": "百分比",
+      "applyFor": "dataType_double",
+      "len": 5,
+      "scale": 2,
+      "uiHint": "",
+      "id": "domains_Percent"
+    },
+    {
+      "defKey": "Double",
+      "defName": "排序",
+      "applyFor": "dataType_double",
+      "len": 8,
+      "scale": 4,
+      "uiHint": "",
+      "id": "domains_Double"
+    },
+    {
+      "defKey": "Money",
+      "defName": "金额",
+      "applyFor": "dataType_double",
+      "len": 10,
+      "scale": 2,
+      "uiHint": "",
+      "id": "domains_Money"
+    },
+    {
+      "defKey": "LongMoney",
+      "defName": "大金额",
+      "applyFor": "dataType_double",
+      "len": 18,
+      "scale": 2,
+      "uiHint": "",
+      "id": "domains_LongMoney"
+    },
+    {
+      "defKey": "DateTime",
+      "defName": "日期时间",
+      "applyFor": "dataType_date",
+      "len": "",
+      "scale": "",
+      "uiHint": "",
+      "id": "domains_DateTime"
+    }
+  ]
+}

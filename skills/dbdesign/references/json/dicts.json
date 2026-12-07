@@ -1,0 +1,223 @@
+{
+    "dicts": [
+        {
+            "defKey": "Status",
+            "defName": "标准状态",
+            "sort": "",
+            "intro": "",
+            "id": "Dict_Status",
+            "items": [
+                {
+                    "defKey": "1",
+                    "defName": "可用",
+                    "sort": "1",
+                    "parentKey": "",
+                    "intro": "",
+                    "enabled": true,
+                    "attr1": "",
+                    "attr2": "",
+                    "attr3": "",
+                    "id": "Dict_Status_1"
+                },
+                {
+                    "defKey": "0",
+                    "defName": "不可用",
+                    "sort": "2",
+                    "parentKey": "",
+                    "intro": "",
+                    "enabled": true,
+                    "attr1": "",
+                    "attr2": "",
+                    "attr3": "",
+                    "id": "Dict_Status_0"
+                },
+                {
+                    "defKey": "-100",
+                    "defName": "已经删除",
+                    "sort": "3",
+                    "parentKey": "",
+                    "intro": "",
+                    "enabled": true,
+                    "attr1": "",
+                    "attr2": "",
+                    "attr3": "",
+                    "id": "Dict_Status_-100"
+                }
+            ]
+        },
+        {
+            "defKey": "YesNo",
+            "defName": "是否",
+            "sort": "",
+            "intro": "",
+            "id": "Dict_YesNo",
+            "items": [
+                {
+                    "defKey": "1",
+                    "defName": "是",
+                    "sort": "1",
+                    "parentKey": "",
+                    "intro": "",
+                    "enabled": true,
+                    "attr1": "",
+                    "attr2": "",
+                    "attr3": "",
+                    "id": "Dict_YesNo_1"
+                },
+                {
+                    "defKey": "0",
+                    "defName": "否",
+                    "sort": "2",
+                    "parentKey": "",
+                    "intro": "",
+                    "enabled": true,
+                    "attr1": "",
+                    "attr2": "",
+                    "attr3": "",
+                    "id": "Dict_YesNo_0"
+                }
+            ]
+        },
+        {
+            "defKey": "InputType",
+            "defName": "输入形式",
+            "sort": "",
+            "intro": "",
+            "id": "Dict_InputType",
+            "items": [
+                {
+                    "defKey": "Text",
+                    "defName": "文字形式",
+                    "sort": "",
+                    "parentKey": "",
+                    "intro": "正则",
+                    "enabled": true,
+                    "attr1": "",
+                    "attr2": "",
+                    "attr3": "",
+                    "id": "Dict_InputType_Text"
+                },
+                {
+                    "defKey": "Multiline",
+                    "defName": "多行文本",
+                    "sort": "",
+                    "parentKey": "",
+                    "intro": "正则",
+                    "enabled": true,
+                    "attr1": "",
+                    "attr2": "",
+                    "attr3": "",
+                    "id": "Dict_InputType_Multiline"
+                },
+                {
+                    "defKey": "Number",
+                    "defName": "数字",
+                    "sort": "",
+                    "parentKey": "",
+                    "intro": "正则",
+                    "enabled": true,
+                    "attr1": "",
+                    "attr2": "",
+                    "attr3": "",
+                    "id": "Dict_InputType_Number"
+                },
+                {
+                    "defKey": "Amount",
+                    "defName": "金额",
+                    "sort": "",
+                    "parentKey": "",
+                    "intro": "",
+                    "enabled": true,
+                    "attr1": "",
+                    "attr2": "",
+                    "attr3": "",
+                    "id": "Dict_InputType_Amount"
+                },
+                {
+                    "defKey": "Formula",
+                    "defName": "公式",
+                    "sort": "",
+                    "parentKey": "",
+                    "intro": "{参数名}，运算规则",
+                    "enabled": true,
+                    "attr1": "",
+                    "attr2": "",
+                    "attr3": "",
+                    "id": "Dict_InputType_Formula"
+                },
+                {
+                    "defKey": "Date",
+                    "defName": "日期",
+                    "sort": "",
+                    "parentKey": "",
+                    "intro": "",
+                    "enabled": true,
+                    "attr1": "",
+                    "attr2": "",
+                    "attr3": "",
+                    "id": "Dict_InputType_Date"
+                },
+                {
+                    "defKey": "Datetime",
+                    "defName": "日期时间",
+                    "sort": "",
+                    "parentKey": "",
+                    "intro": "",
+                    "enabled": true,
+                    "attr1": "",
+                    "attr2": "",
+                    "attr3": "",
+                    "id": "Dict_InputType_Datetime"
+                },
+                {
+                    "defKey": "Select",
+                    "defName": "单选",
+                    "sort": "",
+                    "parentKey": "",
+                    "intro": "下拉选项（Json)",
+                    "enabled": true,
+                    "attr1": "",
+                    "attr2": "",
+                    "attr3": "",
+                    "id": "Dict_InputType_Select"
+                },
+                {
+                    "defKey": "MultipleSelect",
+                    "defName": "多选",
+                    "sort": "",
+                    "parentKey": "",
+                    "intro": "下拉选项（Json)",
+                    "enabled": true,
+                    "attr1": "",
+                    "attr2": "",
+                    "attr3": "",
+                    "id": "Dict_InputType_MultipleSelect"
+                },
+                {
+                    "defKey": "File",
+                    "defName": "文件上传",
+                    "sort": "",
+                    "parentKey": "",
+                    "intro": "Parameters限制文件类型",
+                    "enabled": true,
+                    "attr1": "",
+                    "attr2": "",
+                    "attr3": "",
+                    "id": "Dict_InputType_File"
+                },
+                {
+                    "defKey": "Html",
+                    "defName": "富文本",
+                    "sort": "",
+                    "parentKey": "",
+                    "intro": "",
+                    "enabled": true,
+                    "attr1": "",
+                    "attr2": "",
+                    "attr3": "",
+                    "id": "Dict_InputType_Html"
+                }
+            ]
+        }
+    ]
+}

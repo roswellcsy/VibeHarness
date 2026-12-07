@@ -1,0 +1,83 @@
+{
+  "id": "apidesign",
+  "name": "apidesign",
+  "description": "全局 API 设计规范（VibeHarness 公开版） - 基于 OpenAPI 3.x + Apifox 工作流的 RESTful API 设计规范。覆盖 endpoint 11 节强模板（+ 可选 #### 复杂校验 节）、字段表 7 列规范（路径/类型/必填/描述/枚举字典/约束/示例值）、RESTful 4 元素（Resource/Operation/Idempotent/Cacheable）+ operationId 双轨设计（OpenAPI 私有 ext + Apifox 官方 x-apifox-*）、状态字段 ↔ DB Dict 联动（数量提示模式 / 取值集中 conventions 13）、HTTP + 业务码双层错误体系（400=malformed / 422=zod / idempotency-001/002/003 三类）、PII 三档分级（强/中走 Plain vs Masked 双 schema / 弱默认明文）、components.schemas 复用（跨端 XxxItem / XxxAdminItem 拆分）、md → OpenAPI 3.0 JSON 转换脚本（Apifox 可导入）、apifox 人工录入对照（备选路径）、扩展模板（webhook / multipart / binary / SSE / batch / async-job / long-poll）。当需要进行 API 设计、撰写项目 API 设计目录下的 endpoint 文档、生成 Apifox 可导入的 OpenAPI 文件、审核 API 字段一致性时使用此 skill。依赖 dbdesign skill（字典定义源）。",
+  "version": "0.2.1",
+  "author": "陈思远",
+  "tags": [
+    "api",
+    "OpenAPI",
+    "REST",
+    "apifox",
+    "design",
+    "规范",
+    "API设计",
+    "BFF",
+    "endpoint"
+  ],
+  "dependencies": [
+    "dbdesign"
+  ],
+  "entry": "SKILL.md",
+  "scripts": {
+    "md2openapi": "scripts/md2openapi.py",
+    "selftest": "scripts/selftest_md2openapi.py"
+  },
+  "references": [
+    "SKILL.md",
+    "references/endpoint-template.md",
+    "references/field-table-spec.md",
+    "references/status-binding.md",
+    "references/restful-elements.md",
+    "references/error-code-conventions.md",
+    "references/schemas-reuse.md",
+    "references/apifox-import-checklist.md",
+    "references/extended-endpoint-templates.md",
+    "scripts/md2openapi.py",
+    "scripts/selftest_md2openapi.py",
+    "fixtures/u1-u5-u7-sample.md",
+    "fixtures/schemas-sample.md"
+  ],
+  "changelog": {
+    "0.2.0": [
+      "全局化移植（用户指示）：source apidesign 保持不动，规范主体零修改",
+      "SKILL.md 触发条件 / 目录布局通用化：api-design/ 改为项目自定 API 设计目录约定",
+      "依赖改指全局 dbdesign skill（原内部 dbdesign）",
+      "Apifox 集成主路径升级：新增 scripts/md2openapi.py（纯标准库，endpoint md → OpenAPI 3.0 JSON），W1 人工录入降为备选路径",
+      "新增 scripts/selftest_md2openapi.py 转换脚本自检 + fixtures/u1-u5-u7-sample.md",
+      "SKILL.md 末尾新增“移植与通用化说明”节"
+    ],
+    "0.1.1": [
+      "Codex review v0.1.0 后的 6H + 4M + 4L 全修订（评分 6.5/10 → 修订后预期 8+/10）",
+      "[H1] vendor extension 改双轨：保留 OpenAPI 私有 ext (Resource/Operation/Idempotent/Cacheable) + 引入 Apifox 官方 x-apifox-folder/status/name/maintainer",
+      "[H2] $dict 改数量提示模式：endpoint 字段表只引字典名 + (N 态)，取值集中维护在 conventions 13",
+      "[H3] required vs nullable 区分：响应字段总是返回 + 可空 → 必填:是 + T|null；条件返回 → 必填:否 + 触发条件",
+      "[H4] PII 三档分级：弱 PII（真实姓名）默认明文 / 强 + 中 PII 走 Plain vs Masked 双 schema",
+      "[H5] 字段表扩 7 列（加约束列承载 OpenAPI 校验关键字 min/max/pattern/format/...）+ blockquote 加 Content-Type 仅非默认显式标 + 可选 #### 复杂校验 节",
+      "[H6] Idempotent 取值规范化：是 / 是（Idempotency-Key TTL）/ 否（不再写 否（需 Idempotency-Key））+ 错误码三类场景（idempotency-001/002/003）",
+      "[M1] 新增 extended-endpoint-templates.md：webhook / multipart-upload / binary-download / SSE / batch / async-job / long-poll 七类扩展模板",
+      "[M2] Headers 规则统一：endpoint 表只列私有 Header / 全局 Authorization 引用 conventions 1",
+      "[M5] 400 vs 422 规则唯一化：400=malformed JSON / unsupported Content-Type / Idempotency-Key 缺失；422=zod 失败 / 业务规则不允许",
+      "[M6] 跨端 schema 拆分：VenueItem (用户端) / VenueAdminItem (管理后台) 不用 optional 字段隔离权限",
+      "[L1] Date 类型 → string + format:date-time（避免 ts Date 对象类型录入歧义）",
+      "[L2] enum 数组语法 [a, b, c] 替代斜杠分隔 a/b/c（兼容枚举值含斜杠）",
+      "[L3] $dict grep 命令更严谨（用标题锚 ^### .*Dict_X 锚定 / 避免误命中注释 / 旧版本）",
+      "[L4] 示例值统一用明显测试域（13800000000 / 110000199001010000 / 避免被复制成真实数据风格）"
+    ],
+    "0.1.0": [
+      "初版沉淀（门票/订单 API 设计经验）",
+      "11 节 endpoint 强模板 + blockquote 3 行规范",
+      "字段表 6 列规范（含枚举/字典列）",
+      "RESTful 4 元素 + operationId 规范（vendor extension 兼容 OpenAPI 3.x）",
+      "状态字段 ↔ DB Dict 联动规范（引用 conventions 13 集中映射）",
+      "HTTP + 业务码双层错误体系",
+      "components.schemas 复用规范",
+      "apifox 录入对照清单"
+    ],
+    "0.2.1": [
+      "VibeHarness 公开版脱敏：示例域改为虚构 DemoTicket 场馆门票（Venue/Order）",
+      "移除内部项目路径、客户地名与旧署名；作者改为陈思远",
+      "补充 fixtures/schemas-sample.md 索引；公开版说明替换原移植记录"
+    ]
+  }
+}

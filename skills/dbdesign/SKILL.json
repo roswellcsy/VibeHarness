@@ -1,0 +1,66 @@
+{
+  "id": "dbdesign",
+  "name": "dbdesign",
+  "description": "全局数据库设计规范（VibeHarness 公开版）——基于PDManer（元数建模）的数据库设计标准与规范，包含21个标准数据域、严格ID命名规则（Table_{模块}_{表名}/Dict_{字典名}）、业务主键设计规范、无物理外键原则、默认数据字典（Status/YesNo）及审计字段规范。提供Python工具脚本用于验证、生成和检查。",
+  "version": "2.1.1",
+  "author": "陈思远",
+  "tags": [
+    "database",
+    "PDManer",
+    "design",
+    "规范",
+    "数据库建模",
+    "数据库设计",
+    "元数建模"
+  ],
+  "dependencies": [],
+  "entry": "SKILL.md",
+  "scripts": {
+    "validate": "scripts/validate_pdma.py",
+    "generate": "scripts/generate_entity.py",
+    "check": "scripts/check_id_naming.py",
+    "md2pdma": "scripts/md2pdma.py",
+    "pdma2md": "scripts/pdma2md.py",
+    "sync_check": "scripts/sync_check.py"
+  },
+  "references": [
+    "SKILL.md",
+    "references/pdmaner-guid.md",
+    "references/data-domains.md",
+    "references/json/dataType.json",
+    "references/json/dicts.json",
+    "references/json/profile.json",
+    "references/json/header.json",
+    "references/json/pdmaner-template.json",
+    "scripts/validate_pdma.py",
+    "scripts/generate_entity.py",
+    "scripts/check_id_naming.py",
+    "references/sync-mapping.md",
+    "references/json/pdmaner-uuid-map.json",
+    "scripts/dbdesign_core.py",
+    "scripts/md2pdma.py",
+    "scripts/pdma2md.py",
+    "scripts/sync_check.py",
+    "fixtures/TKT_Venue.md",
+    "fixtures/dicts.md"
+  ],
+  "changelog": {
+    "2.1.0": [
+      "添加Python工具脚本（validate_pdma.py, generate_entity.py, check_id_naming.py）",
+      "完善业务主键设计规范",
+      "明确无物理外键设计原则",
+      "更新文档结构和章节编号"
+    ],
+    "2.0.0": [
+      "重构为独立skill",
+      "定义21个标准数据域",
+      "规范ID命名规则",
+      "添加审计字段规范"
+    ],
+    "2.1.1": [
+      "VibeHarness 公开版脱敏：fixtures 改为 DemoTicket 场馆门票（TKT_Venue / Dict_VenueStatus）",
+      "作者改为陈思远；补充双向同步脚本与 fixtures 到元数据索引",
+      "公开版说明替换原内部移植记录"
+    ]
+  }
+}
